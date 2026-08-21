@@ -1,0 +1,884 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construindo uma Vida Juntos - João Victor e Pedro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rainbow-red: #FF6B6B;
+            --rainbow-orange: #FFA500;
+            --rainbow-yellow: #FFD93D;
+            --rainbow-green: #6BCB77;
+            --rainbow-blue: #4D96FF;
+            --rainbow-purple: #9B59B6;
+            --rainbow-pink: #FF69B4;
+            --soft-bg: #FFF5F7;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF5F7 0%, #F0F9FF 50%, #FFF0F5 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .rainbow-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .rainbow-arc {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--rainbow-red),
+                var(--rainbow-orange),
+                var(--rainbow-yellow),
+                var(--rainbow-green),
+                var(--rainbow-blue),
+                var(--rainbow-purple),
+                var(--rainbow-pink),
+                var(--rainbow-red)
+            );
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hero-content .name-highlight {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: linear-gradient(90deg, var(--rainbow-red), var(--rainbow-purple));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, var(--rainbow-purple), var(--rainbow-blue), var(--rainbow-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+        }
+
+        .chapter h2 {
+            font-size: 2.2rem;
+            color: var(--rainbow-purple);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chapter p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(155,89,182,0.1));
+            border-left: 4px solid var(--rainbow-purple);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-dark);
+            font-size: 1.15rem;
+        }
+
+        .image-container {
+            margin: 3rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(155,89,182,0.1);
+            color: var(--rainbow-purple);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .dialogue-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            position: relative;
+            border-left: 4px solid var(--rainbow-blue);
+        }
+
+        .dialogue-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--rainbow-purple);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .dialogue-box p {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+
+        .timeline-continuation {
+            position: relative;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .timeline-continuation::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+            border-radius: 2px;
+        }
+
+        .timeline-item-cont {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 50%;
+            padding: 0 3rem;
+        }
+
+        .timeline-item-cont:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item-cont:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-content-cont {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-icon-cont {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .timeline-item-cont:nth-child(odd) .timeline-icon-cont {
+            right: -30px;
+        }
+
+        .timeline-item-cont:nth-child(even) .timeline-icon-cont {
+            left: -30px;
+        }
+
+        .timeline-content-cont h3 {
+            color: var(--rainbow-purple);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-legacy {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .final-legacy::before {
+            content: '🏳️‍';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .final-legacy blockquote {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            position: relative;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .final-legacy cite {
+            display: block;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            font-style: normal;
+            opacity: 0.9;
+        }
+
+        .hearts-rainbow {
+            font-size: 2rem;
+            margin: 2rem 0;
+            letter-spacing: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--text-dark);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--rainbow-purple), var(--rainbow-pink));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .chapter {
+                padding: 2rem 1.5rem;
+            }
+
+            .timeline-continuation::before {
+                left: 30px;
+            }
+
+            .timeline-item-cont {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 80px;
+                text-align: left !important;
+            }
+
+            .timeline-icon-cont {
+                left: 0 !important;
+                right: auto !important;
+            }
+
+            .final-legacy blockquote {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#intimidade">Intimidade</a></li>
+            <li><a href="#lar">Nosso Lar</a></li>
+            <li><a href="#filhos">Filhos</a></li>
+            <li><a href="#familia">Família</a></li>
+            <li><a href="#netos">Netos</a></li>
+            <li><a href="#velhice">Velhice</a></li>
+            <li><a href="#legado">Legado</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <div class="rainbow-container">
+            <div class="rainbow-arc"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Construindo uma Vida Juntos</h1>
+            <p class="subtitle">A continuação da história de amor de <span class="name-highlight">João Victor e Pedro</span></p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; margin-top: 1rem;">
+                "Do primeiro beijo ao 'para sempre'... nossa jornada de amor"
+            </p>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Nossa Jornada Completa</h2>
+
+        <!-- Capítulo 1 -->
+        <div class="chapter animate-on-scroll" id="intimidade">
+            <h2>💜 Capítulo 1: Aprofundando Nosso Amor</h2>
+            
+            <p>
+                Depois daquele primeiro beijo mágico na festa de verão, Pedro e eu começamos a nos ver com mais frequência. Cada encontro era uma descoberta, cada conversa nos aproximava mais. Eu me pegava sorrindo sozinho, revivendo cada momento, cada olhar, cada toque delicado.
+            </p>
+
+            <p>
+                Lembro-me da primeira vez que nos entregamos completamente um ao outro. Foi em uma noite tranquila, no apartamento dele. Não havia pressa, apenas a certeza de que estávamos prontos para dar esse passo juntos.
+            </p>
+
+            <div class="highlight-box">
+                "Foi muito mais do que um ato físico — foi a consumação de tudo que sentíamos. Nossas almas se conectaram de uma forma que eu nunca havia experimentado. Havia nervosismo, sim, mas acima de tudo, havia confiança, amor e uma cumplicidade que só fez nosso vínculo se fortalecer."
+            </div>
+
+            <p>
+                Foi especial porque era com ele. Cada toque era carregado de carinho, cada momento era de descoberta mútua. Me senti completo, amado, aceito. Foi um ato de amor e confiança mútua, onde nos entregamos de corpo e alma um ao outro.
+            </p>
+
+            <div class="dialogue-box">
+                <p><strong>Pedro sussurrou:</strong> "Você tem certeza?"</p>
+                <p><strong>E eu respondi, olhando nos olhos dele:</strong> "Nunca tive tanta certeza de nada na minha vida."</p>
+            </div>
+
+            <p>
+                Naquela noite, nosso amor se consumou de forma linda e respeitosa. Foi natural, como se nossos corpos e corações já soubessem que estavam feitos um para o outro. Adormecemos entrelaçados, e eu acordei sabendo que havia encontrado meu lugar no mundo — nos braços dele.
+            </p>
+        </div>
+
+        <!-- Capítulo 2 -->
+        <div class="chapter animate-on-scroll" id="lar">
+            <h2>🏡 Capítulo 2: Construindo Nosso Lar</h2>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23FFF5F7' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%239B59B6' text-anchor='middle' dominant-baseline='middle'%3ECasal decorando primeiro lar%3C/text%3E%3C/svg%3E" alt="João Victor e Pedro decorando seu primeiro apartamento">
+                <div class="image-caption">Nosso primeiro lar juntos — cheio de sonhos, plantas e amor</div>
+            </div>
+
+            <p>
+                Seis meses depois, tomamos a decisão que mudaria nossas vidas: morar juntos. Encontramos um apartamento aconchegante, com muita luz natural e espaço para nossos sonhos crescerem.
+            </p>
+
+            <p>
+                Decorar nosso lar foi uma aventura! Passávamos os fins de semana em feiras de artesanato, comprando plantas para encher o apartamento de vida, escolhendo cada detalhe com cuidado. Cada móvel, cada quadro, cada cortina — tudo era escolhido a quatro mãos, representando nosso gosto, nossa história, nosso amor.
+            </p>
+
+            <div class="highlight-box">
+                "Aquele apartamento não era apenas um lugar para morar — era a materialização do nosso amor. Cada canto tinha uma história, cada objeto tinha um significado. Era nosso santuário, nosso porto seguro, nosso começo."
+            </div>
+
+            <p>
+                Fazíamos planos para o futuro enquanto pintávamos as paredes. Sonhávamos com viagens, com uma possível família, com envelhecer juntos. E, naquele momento, tudo parecia possível. Porque estávamos juntos.
+            </p>
+        </div>
+
+        <!-- Capítulo 3 -->
+        <div class="chapter animate-on-scroll" id="filhos">
+            <h2>👶 Capítulo 3: A Decisão de Ter Filhos</h2>
+
+            <p>
+                Depois de três anos juntos, começamos a conversar sobre algo que ambos desejávamos profundamente: ser pais. Sabíamos que o caminho não seria fácil, mas estávamos determinados a construir nossa família.
+            </p>
+
+            <p>
+                Optamos pela adoção. Passamos por um processo burocrático, entrevistas, avaliações psicológicas. Cada etapa era uma montanha-russa de emoções — esperança, ansiedade, medo, alegria.
+            </p>
+
+            <div class="dialogue-box">
+                <p><strong>Pedro segurou minhas mãos e disse:</strong> "Não importa quanto tempo leve, nós vamos ser pais. Nosso amor é grande o suficiente para transbordar."</p>
+            </div>
+
+            <p>
+                E então, o telefonema chegou. Era um bebê de seis meses, um menino lindo chamado Gabriel. Quando o seguramos nos braços pela primeira vez, ambos choramos. Era nosso filho. Nosso amor havia se multiplicado.
+            </p>
+
+            <p>
+                Dois anos depois, veio a surpresa: nossa filha Lara chegou para completar nossa família. Ver Pedro e eu nos complementando como pais era a coisa mais linda do mundo. Eu era mais paciente nas noites mal dormidas, ele era ótimo nas brincadeiras. Eu ensinava matemática, ele contava histórias. Éramos um time.
+            </p>
+
+            <div class="highlight-box">
+                "Ser pais gays nos ensinou que família não é definida por gênero, mas por amor. Nossos filhos nunca duvidaram que eram amados, desejados e celebrados. E isso é tudo que importa."
+            </div>
+        </div>
+
+        <!-- Capítulo 4 -->
+        <div class="chapter animate-on-scroll" id="familia">
+            <h2>👨👨‍👧‍👦 Capítulo 4: Anos de Dedicação</h2>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23F0F9FF' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%234D96FF' text-anchor='middle' dominant-baseline='middle'%3EReunião de família LGBTQIA+%3C/text%3E%3C/svg%3E" alt="Nossa família reunida">
+                <div class="image-caption">Nossos jantares em família — momentos de alegria e união</div>
+            </div>
+
+            <p>
+                Os anos se passaram em um turbilhão de atividades. Manhãs agitadas preparando lancheiras, ajudando com lição de casa, levando para atividades extracurriculares. Noites de jantares em família, onde cada um contava sobre seu dia. Fins de semana no parque, passeios de bicicleta, piqueniques.
+            </p>
+
+            <p>
+                Pedro e eu crescemos profissionalmente também. Eu me tornei diretor na empresa onde trabalhava, Pedro abriu seu próprio escritório de arquitetura. Mas, acima de tudo, éramos pais presentes, dedicados, amorosos.
+            </p>
+
+            <p>
+                Criamos tradições: todo Natal decorávamos a árvore juntos, ouvindo músicas antigas. Nos aniversários, fazíamos festas temáticas. Nas férias, viajávamos — conhecemos praias, montanhas, cidades históricas. Cada viagem era uma lição de vida para as crianças.
+            </p>
+
+            <div class="highlight-box">
+                "Educamos nossos filhos com amor, respeito e valores LGBTQIA+. Ensinamos que diversidade é riqueza, que amor é amor, e que ser autêntico é a maior virtude. E eles cresceram sendo humanos compassivos, justos e cheios de amor para dar."
+            </div>
+        </div>
+
+        <!-- Capítulo 5 -->
+        <div class="chapter animate-on-scroll" id="netos">
+            <h2>👵👴 Capítulo 5: Os Netos Chegam</h2>
+
+            <p>
+                O tempo voou. Gabriel e Lara cresceram, se formaram, encontraram seus amores. E então, a notícia que encheu nossos corações de alegria: íamos ser avós!
+            </p>
+
+            <p>
+                Quando seguramos nosso primeiro neto, Pedro, nos braços, senti uma emoção indescritível. Era como ver nosso amor se multiplicar através das gerações. Lara nos deu uma linda menina, Sofia, e Gabriel nos presenteou com gêmeos, João e Victor — uma homenagem a nós.
+            </p>
+
+            <div class="dialogue-box">
+                <p><strong>Meu neto João me perguntou:</strong> "Vovô, como você e o vovô Pedro se conheceram?"</p>
+                <p><strong>E eu, com lágrimas nos olhos, respondi:</strong> "Foi uma história de coragem, meu amor. E vocês são a prova de que valeu a pena cada passo."</p>
+            </div>
+
+            <p>
+                As tardes com os netos eram mágicas. Contávamos histórias, ensinávamos a plantar, cozinhávamos juntos. Eles eram nossa alegria, nosso propósito renovado. E, em cada risada deles, víamos o legado de amor que estávamos construindo.
+            </p>
+
+            <div class="highlight-box">
+                "Ser avós foi a cereja do bolo. Ver nossa família crescer, se multiplicar, carregar nossos valores — foi a maior recompensa por termos vivido nossa verdade."
+            </div>
+        </div>
+
+        <!-- Capítulo 6 -->
+        <div class="chapter animate-on-scroll" id="velhice">
+            <h2>🌅 Capítulo 6: Envelhecendo Juntos</h2>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23FFF0F5' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%23FF69B4' text-anchor='middle' dominant-baseline='middle'%3ECasal idoso no jardim%3C/text%3E%3C/svg%3E" alt="João Victor e Pedro idosos no jardim">
+                <div class="image-caption">Envelhecendo juntos — cada ruga, uma história; cada cabelo branco, uma memória</div>
+            </div>
+
+            <p>
+                Os cabelos escureceram, depois grisalharam, depois branquearam. As rugas surgiram — marcas de tanto sorrir, de tanto viver. Nossos corpos já não eram os mesmos, mas nosso amor? Esse só fez aumentar.
+            </p>
+
+            <p>
+                Aposentados, finalmente tínhamos tempo um para o outro. Viajamos para lugares que sempre sonhamos: Paris, Roma, Machu Picchu. Cultivamos um jardim lindo, onde passávos tardes regando plantas, tomando chá, relembrando histórias.
+            </p>
+
+            <div class="highlight-box">
+                "Envelhecer ao lado de Pedro foi o maior privilégio da minha vida. Cada limitação que surgia era enfrentada juntos. Quando minha vista começou a falhar, ele lia para mim. Quando ele teve problemas no joelho, eu o ajudava a caminhar. Cuidar um do outro era nosso último ato de amor."
+            </div>
+
+            <p>
+                Às vezes, sentávamos na varanda ao pôr do sol, de mãos dadas, em silêncio. E nesses momentos, eu pensava: "Meu Deus, como fui sortudo. Encontrei o amor da minha vida, construí uma família, vivi minha verdade. Que vida maravilhosa."
+            </p>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23F5F7FA' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%239B59B6' text-anchor='middle' dominant-baseline='middle'%3ECasal dançando na sala%3C/text%3E%3C/svg%3E" alt="João Victor e Pedro dançando">
+                <div class="image-caption">Nossa dança eterna — mesmo idosos, continuamos dançando juntos</div>
+            </div>
+
+            <p>
+                Dançávamos na sala, como no primeiro encontro. A música mudava, os corpos estavam mais lentos, mas o amor? Esse continuava acelerado, vibrante, vivo.
+            </p>
+        </div>
+
+        <!-- Capítulo 7 -->
+        <div class="chapter animate-on-scroll">
+            <h2>✨ Capítulo 7: Uma Vida Completa</h2>
+
+            <p>
+                Nos últimos anos, passávamos mais tempo refletindo. Olhávamos para trás e víamos uma vida bem vivida. Quantas conquistas! Quantos amores! Quantas superações!
+            </p>
+
+            <p>
+                Tínhamos orgulho da família que construímos. Nossos filhos eram pessoas íntegras, nossos netos eram cheios de luz. Nosso legado estava plantado, regado, florescendo.
+            </p>
+
+            <div class="highlight-box">
+                "A felicidade de ter encontrado Pedro não cabe em palavras. Ele foi meu amor, meu companheiro, meu melhor amigo, meu tudo. E a paz de uma vida bem vivida? Essa eu carrego no peito, como um tesouro."
+            </div>
+
+            <p>
+                Conversávamos sobre o futuro, sobre o que viria depois. Não tínhamos medo. Vivemos tudo que tínhamos que viver. Amamos tudo que tínhamos que amar. Estávamos prontos.
+            </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-continuation animate-on-scroll">
+            <h2 class="section-title">Nossa Linha do Tempo</h2>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">💜</div>
+                    <h3>Primeira Vez Juntos</h3>
+                    <p>Entrega total, amor consumado, almas conectadas</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">🏡</div>
+                    <h3>Nosso Primeiro Lar</h3>
+                    <p>Decorando sonhos, construindo memórias</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">👶</div>
+                    <h3>Chegada de Gabriel</h3>
+                    <p>Nosso primeiro filho, nosso amor multiplicado</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont"></div>
+                    <h3>Chegada de Lara</h3>
+                    <p>Família completa, alegria em dobro</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">👨‍👩‍👧‍👦</div>
+                    <h3>Anos de Dedicação</h3>
+                    <p>Criando filhos, construindo tradições</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">👶👶</div>
+                    <h3>Os Netos Chegam</h3>
+                    <p>Pedro, Sofia, João e Victor — nosso legado</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">🌅</div>
+                    <h3>Envelhecendo Juntos</h3>
+                    <p>Cabelos brancos, amor dourado</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item-cont">
+                <div class="timeline-content-cont">
+                    <div class="timeline-icon-cont">✨</div>
+                    <h3>Uma Vida Completa</h3>
+                    <p>Gratidão, paz, amor eterno</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legado Final -->
+        <div class="final-legacy animate-on-scroll" id="legado">
+            <div class="hearts-rainbow">️‍🌈 💜 💙 💚 💛 🧡 ❤️</div>
+            
+            <blockquote>
+                "E assim, de mãos dadas, partiram para uma nova jornada,<br>
+                deixando para trás uma história linda de amor<br>
+                que inspirou gerações.<br><br>
+                Porque amar é a coisa mais corajosa que podemos fazer."
+            </blockquote>
+            
+            <cite>
+                João Victor da Luz dos Campos Pinto & Pedro<br>
+                Juntos por 62 anos | 1964 - 2026<br><br>
+                "Nosso amor vive em cada descendente,<br>
+                em cada casal LGBTQIA+ que se inspira em nós,<br>
+                e em cada pessoa que aprende que<br>
+                ser quem é representa o maior ato de bravura."
+            </cite>
+            
+            <div style="margin-top: 3rem; font-size: 1.1rem; opacity: 0.9; line-height: 2;">
+                <p>João Victor e Pedro provaram que:</p>
+                <p>💜 O amor não tem gênero</p>
+                <p>💜 Família é construída com afeto</p>
+                <p>💜 Uma vida vivida com autenticidade é a maior forma de coragem</p>
+                <p>💜 O amor verdadeiro transcende o tempo e o espaço</p>
+            </div>
+            
+            <div class="hearts-rainbow" style="margin-top: 3rem;">🏳️‍ 💜 💙 💚 💛  ❤️</div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="font-size: 2rem; margin-bottom: 1rem;">️‍🌈</div>
+        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Uma história de amor, coragem e autenticidade</p>
+        <p style="opacity: 0.8; font-size: 0.9rem;">João Victor & Pedro — Para sempre em nossos corações</p>
+        <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.8rem;">
+            "Ser quem você é também é uma forma de coragem."
+        </p>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </button>
+
+    <script>
+        // Animação de scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+        // Navegação que aparece/esconde
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('hidden');
+                backToTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('hidden');
+                backToTop.classList.remove('visible');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll para links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efeito de brilho nos cards
+        document.querySelectorAll('.chapter, .timeline-content-cont').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 50px rgba(155, 89, 182, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 40px rgba(0,0,0,0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
+```
