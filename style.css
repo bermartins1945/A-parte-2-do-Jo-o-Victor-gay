@@ -1,0 +1,886 @@
+/* ============================================
+    SITE: CONSTRUINDO UMA VIDA JUNTOS
+   João Victor & Pedro - Uma História de Amor
+   ============================================
+   Autor: Desenvolvido com 💜
+   Versão: 1.0
+   Última atualização: 2026
+   ============================================ */
+
+/* ============================================
+   1. RESET E CONFIGURAÇÕES GLOBAIS
+   ============================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #FFF5F7 0%, #F0F9FF 50%, #FFF0F5 100%);
+    color: #2D3436;
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ============================================
+   2. VARIÁVEIS CSS (CUSTOM PROPERTIES)
+   ============================================ */
+
+:root {
+    /* 🌈 Cores do Arco-Íris */
+    --rainbow-red: #FF6B6B;
+    --rainbow-orange: #FFA500;
+    --rainbow-yellow: #FFD93D;
+    --rainbow-green: #6BCB77;
+    --rainbow-blue: #4D96FF;
+    --rainbow-purple: #9B59B6;
+    --rainbow-pink: #FF69B4;
+
+    /*  Cores Neutras */
+    --text-dark: #2D3436;
+    --text-light: #636E72;
+    --bg-soft: #FFF5F7;
+    --white: #FFFFFF;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+
+    /*  Espaçamentos */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
+
+    /* 🔘 Bordas */
+    --radius-sm: 15px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+    --radius-full: 50%;
+
+    /*  Transições */
+    --transition-fast: 0.3s ease;
+    --transition-slow: 0.8s ease-out;
+
+    /* 🌈 Gradientes */
+    --gradient-rainbow: linear-gradient(
+        90deg,
+        var(--rainbow-red),
+        var(--rainbow-orange),
+        var(--rainbow-yellow),
+        var(--rainbow-green),
+        var(--rainbow-blue),
+        var(--rainbow-purple)
+    );
+    --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-soft: linear-gradient(
+        135deg,
+        rgba(255, 107, 107, 0.1),
+        rgba(155, 89, 182, 0.1)
+    );
+}
+
+/* ============================================
+   3. ANIMAÇÕES (KEYFRAMES)
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+@keyframes rainbowMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   4. CLASSES UTILITÁRIAS
+   ============================================ */
+
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all var(--transition-slow);
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-gradient {
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   5. HEADER / HERO
+   ============================================ */
+
+header {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-purple);
+    padding: var(--spacing-lg);
+}
+
+.rainbow-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+}
+
+.rainbow-arc {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -25%;
+    left: -25%;
+    border-radius: var(--radius-full);
+    background: conic-gradient(
+        from 0deg,
+        var(--rainbow-red),
+        var(--rainbow-orange),
+        var(--rainbow-yellow),
+        var(--rainbow-green),
+        var(--rainbow-blue),
+        var(--rainbow-purple),
+        var(--rainbow-pink),
+        var(--rainbow-red)
+    );
+    opacity: 0.3;
+    animation: rainbowMove 10s ease infinite;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    padding: var(--spacing-md);
+    max-width: 900px;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--white);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1.5s ease-out;
+    line-height: 1.2;
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 300;
+    margin-bottom: var(--spacing-md);
+    animation: fadeIn 2s ease-out;
+}
+
+.hero-content .name-highlight {
+    display: inline-block;
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ============================================
+   6. NAVEGAÇÃO
+   ============================================ */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: var(--spacing-sm) 0;
+    box-shadow: 0 2px 20px var(--shadow);
+    transition: transform var(--transition-fast);
+}
+
+nav.hidden {
+    transform: translateY(-100%);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    padding: 0 var(--spacing-sm);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem var(--spacing-sm);
+    border-radius: 20px;
+    transition: all var(--transition-fast);
+    display: inline-block;
+}
+
+nav a:hover,
+nav a:focus {
+    background: var(--gradient-rainbow);
+    color: var(--white);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* ============================================
+   7. SEÇÕES PRINCIPAIS
+   ============================================ */
+
+section {
+    padding: var(--spacing-xl) var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    background: linear-gradient(
+        90deg,
+        var(--rainbow-purple),
+        var(--rainbow-blue),
+        var(--rainbow-green)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.3;
+}
+
+/* ============================================
+   8. CAPÍTULOS (CARDS DE CONTEÚDO)
+   ============================================ */
+
+.chapter {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 10px 40px var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-rainbow);
+}
+
+.chapter:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(155, 89, 182, 0.3);
+}
+
+.chapter h2 {
+    font-size: 2.2rem;
+    color: var(--rainbow-purple);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-weight: 700;
+}
+
+.chapter p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 2;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================
+   9. CAIXAS DE DESTAQUE (HIGHLIGHT BOX)
+   ============================================ */
+
+.highlight-box {
+    background: var(--gradient-soft);
+    border-left: 4px solid var(--rainbow-purple);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin: var(--spacing-md) 0;
+    font-style: italic;
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    position: relative;
+}
+
+.highlight-box::before {
+    content: '💜';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 1.5rem;
+    background: var(--white);
+    padding: 0 10px;
+    border-radius: var(--radius-full);
+}
+
+/* ============================================
+   10. CAIXAS DE DIÁLOGO
+   ============================================ */
+
+.dialogue-box {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin: var(--spacing-md) 0;
+    position: relative;
+    border-left: 4px solid var(--rainbow-blue);
+}
+
+.dialogue-box::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--rainbow-purple);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.dialogue-box p {
+    margin: 0.5rem 0;
+    padding-left: var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+}
+
+.dialogue-box strong {
+    color: var(--rainbow-purple);
+    font-weight: 600;
+}
+
+/* ============================================
+   11. CONTAINER DE IMAGENS
+   ============================================ */
+
+.image-container {
+    margin: var(--spacing-lg) 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 40px var(--shadow-strong);
+    background: var(--white);
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.03);
+}
+
+.image-caption {
+    text-align: center;
+    padding: var(--spacing-sm);
+    background: rgba(155, 89, 182, 0.1);
+    color: var(--rainbow-purple);
+    font-style: italic;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(155, 89, 182, 0.2);
+}
+
+/* ============================================
+   12. TIMELINE (LINHA DO TEMPO)
+   ============================================ */
+
+.timeline-continuation {
+    position: relative;
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-lg);
+}
+
+.timeline-continuation::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-rainbow);
+    border-radius: 2px;
+    top: 0;
+}
+
+.timeline-item-cont {
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    width: 50%;
+    padding: 0 var(--spacing-lg);
+}
+
+.timeline-item-cont:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item-cont:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-content-cont {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: 0 5px 20px var(--shadow);
+    position: relative;
+    transition: all var(--transition-fast);
+}
+
+.timeline-content-cont:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
+}
+
+.timeline-icon-cont {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px var(--shadow-strong);
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.timeline-item-cont:nth-child(odd) .timeline-icon-cont {
+    right: -30px;
+}
+
+.timeline-item-cont:nth-child(even) .timeline-icon-cont {
+    left: -30px;
+}
+
+.timeline-content-cont h3 {
+    color: var(--rainbow-purple);
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 700;
+}
+
+.timeline-content-cont p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* ============================================
+   13. LEGADO FINAL
+   ============================================ */
+
+.final-legacy {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    background: var(--gradient-purple);
+    color: var(--white);
+    margin-top: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+}
+
+.final-legacy::before {
+    content: '🏳️‍🌈';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.final-legacy blockquote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    position: relative;
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.4;
+    margin-bottom: var(--spacing-md);
+}
+
+.final-legacy cite {
+    display: block;
+    margin-top: var(--spacing-md);
+    font-size: 1.2rem;
+    font-style: normal;
+    opacity: 0.95;
+    line-height: 1.8;
+    position: relative;
+    z-index: 10;
+}
+
+.hearts-rainbow {
+    font-size: 2rem;
+    margin: var(--spacing-md) 0;
+    letter-spacing: 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================
+   14. FOOTER
+   ============================================ */
+
+footer {
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background: var(--text-dark);
+    color: var(--white);
+    margin-top: var(--spacing-lg);
+}
+
+footer p {
+    margin-bottom: var(--spacing-xs);
+}
+
+footer p:last-child {
+    margin-top: var(--spacing-md);
+    opacity: 0.7;
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   15. BOTÃO VOLTAR AO TOPO
+   ============================================ */
+
+.back-to-top {
+    position: fixed;
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(
+        135deg,
+        var(--rainbow-purple),
+        var(--rainbow-pink)
+    );
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.back-to-top:focus {
+    outline: 3px solid var(--rainbow-yellow);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   16. RESPONSIVIDADE - TABLET
+   ============================================ */
+
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .chapter h2 {
+        font-size: 1.8rem;
+    }
+
+    .final-legacy blockquote {
+        font-size: 2.5rem;
+    }
+}
+
+/* ============================================
+   17. RESPONSIVIDADE - MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    header {
+        min-height: 70vh;
+        padding: var(--spacing-md);
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    section {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .chapter {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .chapter h2 {
+        font-size: 1.5rem;
+    }
+
+    .chapter p {
+        font-size: 1rem;
+    }
+
+    .highlight-box {
+        font-size: 1rem;
+        padding: var(--spacing-sm);
+    }
+
+    /* Timeline Mobile */
+    .timeline-continuation::before {
+        left: 30px;
+    }
+
+    .timeline-item-cont {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 80px;
+        text-align: left !important;
+    }
+
+    .timeline-icon-cont {
+        left: 0 !important;
+        right: auto !important;
+        top: 20px;
+        transform: none;
+    }
+
+    .final-legacy blockquote {
+        font-size: 1.8rem;
+    }
+
+    .final-legacy cite {
+        font-size: 1rem;
+    }
+
+    .hearts-rainbow {
+        font-size: 1.5rem;
+        letter-spacing: 0.5rem;
+    }
+
+    nav ul {
+        gap: var(--spacing-xs);
+        font-size: 0.8rem;
+    }
+
+    nav a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   18. RESPONSIVIDADE - MOBILE PEQUENO
+   ============================================ */
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    .chapter h2 {
+        font-size: 1.3rem;
+    }
+
+    .final-legacy blockquote {
+        font-size: 1.5rem;
+    }
+
+    .back-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: var(--spacing-sm);
+        right: var(--spacing-sm);
+    }
+}
+
+/* ============================================
+   19. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .chapter {
+        border: 2px solid var(--text-dark);
+    }
+
+    nav a:hover {
+        border: 2px solid var(--rainbow-purple);
+    }
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--rainbow-yellow);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   20. IMPRESSÃO
+   ============================================ */
+
+@media print {
+    nav,
+    .back-to-top,
+    .rainbow-container {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .chapter {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+
+    header {
+        background: white;
+        color: black;
+        min-height: auto;
+    }
+
+    .hero-content h1,
+    .hero-content .subtitle {
+        color: black;
+        -webkit-text-fill-color: black;
+    }
+}
